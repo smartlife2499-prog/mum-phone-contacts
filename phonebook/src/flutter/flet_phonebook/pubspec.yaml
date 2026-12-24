@@ -1,0 +1,13 @@
+name: flet_phonebook
+description: Reads phone contacts for Flet
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.12.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flet:
+  flutter_contacts: 2.6.4

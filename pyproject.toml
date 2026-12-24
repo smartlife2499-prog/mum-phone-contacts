@@ -1,0 +1,21 @@
+[project]
+name = "mums-contacts"
+version = "1.0.0"
+requires-python = ">=3.10"
+dependencies = ["flet==1.1.4", "flet-stt==0.4.0", "flet-phonebook"]
+
+[tool.flet]
+product = "Mum's Contacts"
+
+[tool.uv.sources]
+flet-phonebook = { path = "phonebook" }
+
+[tool.flet.dev_packages]
+flet-phonebook = "phonebook"
+
+[tool.flet.app]
+path = "src"
+
+[tool.flet.android.permission]
+"android.permission.RECORD_AUDIO" = true
+"android.permission.READ_CONTACTS" = true
