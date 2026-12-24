@@ -1,8 +1,12 @@
 [project]
 name = "mums-contacts"
 version = "1.0.0"
-requires-python = ">=3.10"
-dependencies = ["flet==1.1.4", "flet-stt==0.4.0", "flet-phonebook"]
+requires-python = ">=3.11"
+dependencies = [
+    "flet==1.1.4",
+    "flet-stt==0.4.0",
+    "flet-phonebook"
+]
 
 [tool.flet]
 product = "Mum's Contacts"
