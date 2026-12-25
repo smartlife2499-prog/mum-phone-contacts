@@ -43,40 +43,40 @@
 
   <section class="intro">
     <span class="pill">No ads</span><span class="pill">No analytics</span><span class="pill">No user accounts</span>
-    <p><strong>In short:</strong> Mum's Contacts is designed to help you find a person in your phone's contacts by speaking their name. The app reads contacts on your device for that purpose, uses a speech-recognition service to turn your spoken words into text, and lets you open your phone's calling app. The developer does not operate an account system, advertising network, or analytics/tracking service in the app.</p>
+    <p><strong>In short:</strong> Mum's Contacts helps you find someone in your phone's contacts by saying their name. It accesses contacts on your device for matching and uses Android's built-in speech-recognition capability to convert your spoken name into text. It then lets you open your phone's calling interface. The developer does not operate an account system, advertising network, or analytics/tracking service in the app.</p>
   </section>
 
   <section class="policy-section">
     <h2>1. Information the app accesses</h2>
     <p>When you use Mum's Contacts, the app may access the following information on your device:</p>
     <ul>
-      <li><strong>Contacts:</strong> names and phone numbers stored in your phone's address book. The app requests this access so it can compare the name you say with the contacts on your device and show matching people and numbers.</li>
-      <li><strong>Voice input:</strong> the speech you provide when you press Speak. The app uses speech recognition to obtain the words it needs to search your contacts.</li>
+      <li><strong>Contacts:</strong> names and phone numbers stored in your phone's address book. The app requests this access so it can compare the name you say with contacts on your device and show matching people and numbers.</li>
+      <li><strong>Voice input:</strong> speech captured when you use the Speak feature. Android's speech-recognition facility processes the voice input and returns recognized text for the app to search your contacts.</li>
     </ul>
     <p>Contacts are read when the app performs a search. The app uses the contact information to find matches during that use; it is not designed to upload your address book to the developer or maintain a separate online contacts database.</p>
   </section>
 
   <section class="policy-section">
-    <h2>2. Microphone and speech recognition</h2>
-    <p>Mum's Contacts requests microphone permission so you can say a contact's name. Speech recognition is provided through the speech-recognition capability available on your Android device.</p>
-    <p>Depending on your device, Android version, selected speech service, language settings, and network connection, speech may be processed on the device or by the speech-service provider. That provider may process audio or recognition data under its own privacy policy and settings. The app developer does not control the provider's processing.</p>
-    <p>The app uses the recognized text to search your contacts. The app itself is not designed to record or keep a library of your voice recordings. You can deny microphone permission, although voice search will not work without it.</p>
+    <h2>2. Microphone and Android speech recognition</h2>
+    <p>Mum's Contacts uses Android's built-in speech-recognition facility through the speech-recognition service available on your device. The app does not include its own separately trained speech-recognition model or operate its own speech-processing server. Microphone permission is needed so you can say a contact's name.</p>
+    <p>Whether speech recognition works entirely on the device depends on the Android device, its installed speech-recognition service and language resources, and the settings selected by the user. Some Android speech-recognition services or configurations may send audio to their service provider for processing; others may support on-device recognition, including offline use when the required language resources are installed. The app developer does not control how the selected Android speech service processes voice input. Please review the privacy information and settings for the speech-recognition service on your device.</p>
+    <p>The app uses the recognized text to search your contacts. Mum's Contacts is not designed to save voice recordings or maintain a voice-recording history. You can deny microphone permission, but voice search will not work without it.</p>
   </section>
 
   <section class="policy-section">
     <h2>3. How contact matches and calls work</h2>
-    <p>The app compares the recognized name with the contacts available on your phone and displays matching contact names and phone numbers. When you choose a Call button, Mum's Contacts opens the phone's calling interface using the selected number. Your device or phone service provider handles the call. The app does not independently place calls or control your mobile network.</p>
+    <p>The app compares the recognized name with contacts available on your phone and displays matching contact names and phone numbers. When you choose a Call button, Mum's Contacts opens the phone's calling interface using the selected number. Your device or phone service provider handles the call. The app does not independently place calls or control your mobile network.</p>
   </section>
 
   <section class="policy-section">
     <h2>4. Collection, sharing, and advertising</h2>
     <p>Mum's Contacts does not include advertisements, in-app analytics, or tracking technologies. The developer does not use the app to collect or sell personal information, and does not operate a service that receives your contacts or voice recordings.</p>
-    <p>Information may be processed by Android or the speech-recognition provider as needed to provide speech recognition, and by your phone or carrier when you initiate a call. Those services are governed by their own terms and privacy policies.</p>
+    <p>Android and the speech-recognition service selected on your device may process voice input as needed to provide speech recognition. Your phone or carrier also processes information when you initiate a call. Those services are governed by their own terms and privacy policies.</p>
   </section>
 
   <section class="policy-section">
     <h2>5. Storage and security</h2>
-    <p>The app is designed to use contact information during the search on your device rather than store it on developer-operated servers. No online account is required. Your device's operating-system security, screen lock, app permissions, and the privacy practices of any speech service you choose also affect the protection of your information.</p>
+    <p>The app is designed to use contact information during a search on your device rather than store it on developer-operated servers. No online account is required. Your device's operating-system security, screen lock, app permissions, and the privacy practices of the speech-recognition service you use also affect the protection of your information.</p>
   </section>
 
   <section class="policy-section">
@@ -84,7 +84,7 @@
     <ul>
       <li>You can grant or revoke Contacts and Microphone permissions in your Android device settings.</li>
       <li>You can stop using voice search at any time by closing the app or not pressing Speak.</li>
-      <li>You can manage your device's speech-recognition provider, language, and related privacy settings through Android settings, where those options are available.</li>
+      <li>You can manage your device's speech-recognition service, language, offline language resources, and related privacy settings through Android settings, where those options are available.</li>
       <li>You can remove the app from your device at any time.</li>
     </ul>
     <p>If you deny Contacts permission, the app cannot search your address book. If you deny Microphone permission, voice search cannot operate.</p>
