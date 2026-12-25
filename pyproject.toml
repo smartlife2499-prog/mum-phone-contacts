@@ -10,6 +10,7 @@ dependencies = [
 
 [tool.flet]
 product = "Mum's Contacts"
+bundle_id = "com.smartlife.mumscontacts"
 
 [tool.uv.sources]
 flet-phonebook = { path = "phonebook" }
