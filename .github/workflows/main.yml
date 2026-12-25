@@ -1,25 +1,58 @@
-name: Build APK
+name: Build Mum's Contacts Android AAB
 
 on:
-  push:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
 
 jobs:
-  apk:
+  build:
+    name: Build Android App Bundle
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
+
     steps:
-      - uses: actions/checkout@v6
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - name: Build APK
-        id: build
-        uses: flet-dev/flet-build-action@v1
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
-          target: apk
-          build-number: ${{ github.run_number }}
+          python-version: "3.11"
 
-      - name: Upload APK
-        uses: actions/upload-artifact@v7
+      - name: Set up Java
+        uses: actions/setup-java@v4
         with:
-          path: ${{ steps.build.outputs.archive-path }}
-          archive: false
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Flet
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "flet==1.1.4"
+
+      - name: Verify project files
+        run: |
+          test -f pyproject.toml
+          test -f main.py
+          test -f contacts.py
+
+      - name: Check Python syntax
+        run: |
+          python -m compileall -q main.py contacts.py
+
+      - name: Build Android App Bundle
+        run: |
+          flet build aab
+
+      - name: Upload AAB artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mums-contacts-android-aab
+          path: build/aab/*.aab
+          if-no-files-found: error
+          retention-days: 14
