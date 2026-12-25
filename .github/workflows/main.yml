@@ -22,23 +22,6 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-          cache: "pip"
-
-      - name: Set up Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "17"
-
-      - name: Install Flet CLI
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install "flet==1.1.4"
-
       - name: Verify project structure
         run: |
           test -f pyproject.toml
@@ -50,14 +33,19 @@ jobs:
         run: |
           python -m compileall -q src phonebook/src
 
-      - name: Build Android App Bundle
-        run: |
-          flet build aab
+      - name: Build AAB with Flet
+        id: build
+        uses: flet-dev/flet-build-action@v1
+        with:
+          target: aab
+          working-directory: .
+          runner-python-version: "3.11"
+          archive-output: true
 
-      - name: Upload Android App Bundle
+      - name: Upload Android App Bundle build archive
         uses: actions/upload-artifact@v4
         with:
           name: mums-contacts-android-aab
-          path: build/aab/*.aab
+          path: ${{ steps.build.outputs.archive-path }}
           if-no-files-found: error
           retention-days: 14
