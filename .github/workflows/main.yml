@@ -5,6 +5,9 @@ on:
   push:
     branches:
       - main
+  pull_request:
+    branches:
+      - main
 
 permissions:
   contents: read
@@ -16,13 +19,14 @@ jobs:
     timeout-minutes: 90
 
     steps:
-      - name: Checkout repository
+      - name: Check out repository
         uses: actions/checkout@v4
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+          cache: "pip"
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -30,26 +34,27 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Install Flet
+      - name: Install Flet CLI
         run: |
           python -m pip install --upgrade pip
           python -m pip install "flet==1.1.4"
 
-      - name: Verify project files
+      - name: Verify project structure
         run: |
           test -f pyproject.toml
-          test -f main.py
-          test -f contacts.py
+          test -f src/main.py
+          test -f src/contacts.py
+          test -f phonebook/pyproject.toml
 
       - name: Check Python syntax
         run: |
-          python -m compileall -q main.py contacts.py
+          python -m compileall -q src phonebook/src
 
       - name: Build Android App Bundle
         run: |
           flet build aab
 
-      - name: Upload AAB artifact
+      - name: Upload Android App Bundle
         uses: actions/upload-artifact@v4
         with:
           name: mums-contacts-android-aab
